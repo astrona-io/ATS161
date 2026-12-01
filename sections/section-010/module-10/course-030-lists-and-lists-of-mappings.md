@@ -133,7 +133,7 @@ Error: bad file 'crewbad.yaml': go-yaml load error in parser (while parsing a bl
 
 `role` starts in the column of the dash, so the parser expected another list item there, a `-`. Move `role` two spaces further in, under `name`, and the file works.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 A Pod lists its containers as a list of mappings:
 

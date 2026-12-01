@@ -110,7 +110,7 @@ yq -o json types.yaml
 
 Only `probe` has quotes. Both forms of null, `null` and `~`, became `null`.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 Kubernetes checks the type of every field. `replicas: 3` must be an integer, and the `value` of an environment variable must be a string. `replicas: "3"` fails with an error about a string where an integer was expected, and `value: 8080` fails because 8080 is a number. Knowing the type YAML picks tells you when a manifest needs quotes and when it must not have them.
 

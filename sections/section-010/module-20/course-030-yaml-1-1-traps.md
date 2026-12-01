@@ -86,7 +86,7 @@ A string in quotes stays a string under both versions. That is the fix for the t
 
 You rarely know which parser reads your file, so write values that every parser reads the same way. The check is easy: run `compare.py` on your file and make sure both columns agree.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 A ConfigMap with `country: NO` or `enabled: on` in its `data` fails, because Kubernetes reads a boolean where it needs a string. An Ansible variable file is read by PyYAML, which turns `12:30` into 750 and `0755` into 493 without an error. The fix is always the same: quote text and write booleans as `true` and `false`.
 

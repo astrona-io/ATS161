@@ -85,7 +85,7 @@ The indented line kept its line breaks and two spaces. This is useful for a list
 
 The block ends at the first line that is indented as far as the key or less. In `block.yaml`, the line `folded: >` starts in column 1, so it ends the literal block and starts a new key. Blank lines inside the block are part of the text.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 A ConfigMap often holds a whole configuration file under one key, written as a literal block. The `command` or `args` of a container, the `run` steps of a CI pipeline and cloud-init `runcmd` scripts carry shell scripts the same way. A folded block keeps a long `description` or annotation readable in the file while the program sees one line.
 

@@ -114,7 +114,7 @@ diff <(yq 'sort_keys(..)' before.yaml) <(yq --yaml-fix-merge-anchor-to-spec 'exp
 
 `diff` prints nothing when both files hold the same data. The lab uses this check.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 Docker Compose files use `x-` keys and `<<: *defaults` to share settings between services, and CI pipelines do the same for jobs. Kubernetes reads merge keys too, but tools such as Helm or Kustomize are the usual way to share settings between manifests, and the cluster stores only the resolved data.
 

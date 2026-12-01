@@ -139,7 +139,7 @@ The file is valid YAML, but it means something else: `antenna` has no value, and
 
 To fix any of these files, open it with `nano`, correct the spaces and run `yq` again.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 A Kubernetes Deployment nests a Pod template inside its `spec`, and the containers inside that template's own `spec`: often six or seven levels deep. A container field indented at the wrong level ends up somewhere else, and `kubectl` reports an unknown field or, worse, accepts a manifest that does not do what you meant.
 

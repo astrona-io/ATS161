@@ -90,7 +90,7 @@ The fourth module explains anchors. For now, quote such a value, as `quotes.yaml
 
 `port: "8080"`, `enabled: "true"` and `owner: "null"` are strings only because of the quotes. Without them, YAML reads a number, a boolean and null. The next page shows values that look like strings but are read as another type by older tools, which is where quotes matter most.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 Kubernetes labels, annotations and environment variable values must be strings. `value: "8080"` and `value: "true"` need their quotes, and a command line in a container spec such as `args: ["--level=debug: verbose"]` needs them too. A shell command or regular expression with backslashes is safest in single quotes, which keep every character.
 

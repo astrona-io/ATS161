@@ -1,6 +1,6 @@
 # YAML Syntax
 
-YAML is the format you will write most often in cloud native work. Kubernetes manifests, Compose files, Helm values and the workflows of many build systems are all YAML. YAML is easy to read, but its rules are strict in places you do not see at first: one space of indentation changes the structure, and a value without quotes can become a boolean or a number you did not intend. This section teaches those rules one at a time.
+YAML is the format you will write most often in Cloud Native work. Kubernetes manifests, Compose files, Helm values and the workflows of many build systems are all YAML. YAML is easy to read, but its rules are strict in places you do not see at first: one space of indentation changes the structure, and a value without quotes can become a boolean or a number you did not intend. This section teaches those rules one at a time.
 
 The section starts with the two shapes every YAML file is built from: mappings of keys and values, and lists. You learn how indentation shows which value belongs to which key, and how to write a list of mappings, the shape of almost every Kubernetes object.
 

@@ -84,7 +84,7 @@ but found another document
 
 Such programs have a second function, `safe_load_all` in PyYAML, that returns every document. `kubectl apply -f` reads them all. Check what a tool expects before you put two documents in a file it reads.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 Kubernetes manifests, the output of `kubectl get -o yaml` for several resources, and many generated files are streams of documents. `yq` with `select(document_index == …)` or a test on `.kind` picks one resource out of such a file, and `yq ea` works on all of them at once.
 

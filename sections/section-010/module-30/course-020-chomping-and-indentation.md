@@ -79,7 +79,7 @@ banner: |2
 
 `|2` says that the block is indented by two spaces, so the first line keeps its two extra spaces. Use both signs together when you need both, such as `|2-`.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 Kubernetes reads a script in `args` or a file in a ConfigMap exactly as the block gives it. A password or token stored with `|` ends with a line break that the program then sends as part of the secret, which is why such values are written with `|-` or `>-`. A literal block with the default clip keeps a script or configuration file ending with one line break, as most tools expect.
 

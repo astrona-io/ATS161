@@ -75,7 +75,7 @@ the main relay
 
 Not every tool keeps comments. A program that reads a file into data and writes it back, such as a script with PyYAML or `kubectl` printing a resource it stored, loses every comment. Keep the commented file as the source you edit.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 Comments in a manifest or values file are the place for the reason behind a setting: why a limit is that high, which ticket a workaround belongs to. `kubectl apply` sends the data, not the comments, so the cluster never stores them. The file in Git is the only place they live.
 

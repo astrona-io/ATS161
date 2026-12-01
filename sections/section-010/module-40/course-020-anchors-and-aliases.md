@@ -83,7 +83,7 @@ That is the point of anchors: change the shared block in one place.
 - **A value that starts with `*` or `&` is syntax.** Quote text that starts with these characters, such as `"*important*"`.
 - **An alias replaces the whole node.** You cannot change one key of `*base` with an alias alone; the next page shows the merge key, which can.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 Docker Compose files, CI pipelines and some Kubernetes tools use anchors to share settings between services or jobs. Kubernetes itself resolves anchors when it reads a manifest, but `kubectl get -o yaml` prints the resolved data, so the anchors exist only in your source file. Some tools and linters forbid anchors: check before you use them in files others read.
 

@@ -103,7 +103,7 @@ twice.yaml
 
 The error on line 3 names the duplicate key. Ignore the warning for now; the module on multiple documents explains `---`.
 
-## Why this matters for cloud native
+## Why this matters for Cloud Native
 
 A Kubernetes manifest starts with a flat mapping of four keys: `apiVersion`, `kind`, `metadata` and `spec`. A duplicate key in a manifest is a real risk: two `image:` keys in one container, for example, and only one of them reaches the cluster.
 
