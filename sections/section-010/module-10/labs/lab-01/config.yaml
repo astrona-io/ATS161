@@ -1,0 +1,58 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-161-lab-010-01-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # One Ubuntu 24.04 VM. bootstrap/setup.sh installs the pinned YAML tools
+  # (bootstrap/helpers.sh). The image reference below is the only place to
+  # change when the course moves to another base image.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: station-mapping
+    description: "bridge.yaml is valid YAML whose top level is a mapping with station, region and the nested dock mapping, with the right values and types"
+    type: file
+    source: vm/validate-station-mapping.sh
+    points: 1
+  - name: crew-list
+    description: "crew is a list of two mappings, Nova Reyes the pilot and Kai Okafor the engineer, in that order"
+    type: file
+    source: vm/validate-crew-list.sh
+    points: 1
+  - name: shifts-nested
+    description: "each crew member holds a shifts list with the right items in the right order"
+    type: file
+    source: vm/validate-shifts-nested.sh
+    points: 1

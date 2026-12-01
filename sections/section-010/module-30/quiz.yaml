@@ -1,0 +1,194 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats161-010-03
+course_id: ATS161
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Multi-line Strings And Comments
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats161-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose a block style for a script.
+  source_readings:
+  - sections/section-010/module-30/course-010-literal-and-folded-blocks.md
+  prompt: Which block style keeps every line of a shell script as written?
+  options:
+  - id: a
+    text: '`>`, the folded block.'
+    explanation: A folded block joins lines with spaces.
+  - id: b
+    text: '`>-`, the stripped folded block.'
+    explanation: It still joins the lines.
+  - id: c
+    text: '`|`, the literal block.'
+    explanation: Correct. A literal block keeps every line break.
+  - id: d
+    text: A double-quoted string.
+    explanation: It works only with a `\n` for every line break.
+  correct_option: c
+  explanation: Use `|` for scripts, configuration files and certificates.
+- id: ats161-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Predict a folded block.
+  source_readings:
+  - sections/section-010/module-30/course-010-literal-and-folded-blocks.md
+  prompt: A key has `>` and two text lines, `first part` and `second part`, at the same indentation. What
+    string does it hold?
+  options:
+  - id: a
+    text: '`first part second part` followed by one line break.'
+    explanation: Correct. The lines are joined with a space, and clip keeps one final line break.
+  - id: b
+    text: '`first part\nsecond part\n`'
+    explanation: That is what `|` gives.
+  - id: c
+    text: '`first part second part` with no line break.'
+    explanation: That needs `>-`.
+  - id: d
+    text: '`first partsecond part`'
+    explanation: Folding adds a space between the lines.
+  correct_option: a
+  explanation: A folded block joins lines with a space and ends with one line break.
+- id: ats161-010-03-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Spot extra-indented lines in a folded block.
+  source_readings:
+  - sections/section-010/module-30/course-010-literal-and-folded-blocks.md
+  prompt: In a folded block, one line starts two spaces further in than the others. What happens to it?
+  options:
+  - id: a
+    text: The file fails to parse.
+    explanation: Extra indentation is allowed inside a block.
+  - id: b
+    text: It is joined like the others and loses its spaces.
+    explanation: Only lines at the block indentation are joined.
+  - id: c
+    text: It becomes a comment.
+    explanation: Every line of a block scalar is text.
+  - id: d
+    text: It keeps its line breaks and its two extra spaces.
+    explanation: Correct. More-indented lines are not folded.
+  correct_option: d
+  explanation: Folding only joins lines at the block's own indentation.
+- id: ats161-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Use chomping signs.
+  source_readings:
+  - sections/section-010/module-30/course-020-chomping-and-indentation.md
+  prompt: A token must be stored with no line break at the end. Which header fits?
+  options:
+  - id: a
+    text: '`token: |`'
+    explanation: Clip keeps one line break.
+  - id: b
+    text: '`token: |-`'
+    explanation: Correct. Strip removes every final line break.
+  - id: c
+    text: '`token: |+`'
+    explanation: Keep holds every final line break.
+  - id: d
+    text: '`token: >`'
+    explanation: Clip keeps one line break here too.
+  correct_option: b
+  explanation: '`|-` and `>-` end without a line break.'
+- id: ats161-010-03-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain keep chomping.
+  source_readings:
+  - sections/section-010/module-30/course-020-chomping-and-indentation.md
+  prompt: A block `|+` holds `text` followed by one blank line, then the next key. Which string does it
+    give?
+  options:
+  - id: a
+    text: '`text`'
+    explanation: That is strip.
+  - id: b
+    text: '`text\n`'
+    explanation: That is clip.
+  - id: c
+    text: '`text\n\n`'
+    explanation: Correct. Keep holds the final line break and the blank line.
+  - id: d
+    text: A parse error.
+    explanation: The block is valid.
+  correct_option: c
+  explanation: '`+` keeps every trailing line break.'
+- id: ats161-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Use the indentation sign.
+  source_readings:
+  - sections/section-010/module-30/course-020-chomping-and-indentation.md
+  prompt: The first line of a literal block must start with two spaces of its own. What makes this work?
+  options:
+  - id: a
+    text: An indentation number, such as `|2`, after the key.
+    explanation: Correct. The number tells YAML how far the block is indented.
+  - id: b
+    text: Quotes around the first line.
+    explanation: Quotes are text inside a block.
+  - id: c
+    text: A tab before the first line.
+    explanation: Tabs cannot indent YAML.
+  - id: d
+    text: Nothing; YAML keeps leading spaces on its own.
+    explanation: YAML takes the indentation from the first line, so it removes them.
+  correct_option: a
+  explanation: Use `|2` when the first line starts with extra spaces.
+- id: ats161-010-03-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know where a comment starts.
+  source_readings:
+  - sections/section-010/module-30/course-030-comments.md
+  prompt: 'What does a program read for `url: http://relay.local/#status`?'
+  options:
+  - id: a
+    text: '`http://relay.local/`'
+    explanation: A comment needs a space before `#`.
+  - id: b
+    text: A parse error.
+    explanation: The colon in the URL has no space after it.
+  - id: c
+    text: Null.
+    explanation: The key has a value.
+  - id: d
+    text: '`http://relay.local/#status`'
+    explanation: Correct. Without a space before it, `#` is text.
+  correct_option: d
+  explanation: 'An end-of-line comment starts at ` #`, a space and a hash.'
+- id: ats161-010-03-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Know which tools keep comments.
+  source_readings:
+  - sections/section-010/module-30/course-030-comments.md
+  prompt: You load a commented YAML file with PyYAML and dump it back. What happens to the comments?
+  options:
+  - id: a
+    text: They are lost, because the parser drops them.
+    explanation: Correct. Comments never reach the data.
+  - id: b
+    text: They are kept in place.
+    explanation: '`yq` tries to keep them; a load and dump does not.'
+  - id: c
+    text: They become keys.
+    explanation: Comments do not become data.
+  - id: d
+    text: They move to the top of the file.
+    explanation: They are dropped, not moved.
+  correct_option: a
+  explanation: Keep the commented source file; dumps lose comments.
