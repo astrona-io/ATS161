@@ -1,0 +1,195 @@
+# Knowledge check for section 010, module 40. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats161-010-04
+course_id: ATS161
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Multiple Documents And Anchors
+placement:
+  position: after
+  reading: sections/section-010/module-40/course-100-summary.md
+questions:
+- id: ats161-010-04-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Separate documents.
+  source_readings:
+  - sections/section-010/module-40/course-010-multiple-documents.md
+  prompt: Which line starts a new document in a YAML file?
+  options:
+  - id: a
+    text: '`---`'
+    explanation: Correct. Three dashes at the start of a line start a new document.
+  - id: b
+    text: '`...`'
+    explanation: Three dots end a document without starting a new one.
+  - id: c
+    text: '`###`'
+    explanation: That is a comment.
+  - id: d
+    text: A blank line.
+    explanation: Blank lines do not separate documents.
+  correct_option: a
+  explanation: '`---` separates documents; `...` only ends one.'
+- id: ats161-010-04-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read documents with yq.
+  source_readings:
+  - sections/section-010/module-40/course-010-multiple-documents.md
+  prompt: A file holds three documents. Which command prints only the second one?
+  options:
+  - id: a
+    text: '`yq ''.[1]'' file.yaml`'
+    explanation: That reads index 1 of a list inside each document.
+  - id: b
+    text: '`yq ea ''.[1]'' file.yaml`'
+    explanation: eval-all does not turn the documents into a list by itself.
+  - id: c
+    text: '`yq ''select(document_index == 1)'' file.yaml`'
+    explanation: Correct. document_index counts from 0.
+  - id: d
+    text: '`yq ''select(document_index == 2)'' file.yaml`'
+    explanation: That is the third document.
+  correct_option: c
+  explanation: '`document_index` starts at 0.'
+- id: ats161-010-04-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Know single-document readers.
+  source_readings:
+  - sections/section-010/module-40/course-010-multiple-documents.md
+  prompt: What does PyYAML's `safe_load` do with a file of two documents?
+  options:
+  - id: a
+    text: It returns a list of both documents.
+    explanation: That is what `safe_load_all` does.
+  - id: b
+    text: It fails with "expected a single document in the stream".
+    explanation: Correct. It reads exactly one document.
+  - id: c
+    text: It merges both documents into one mapping.
+    explanation: Documents are never merged.
+  - id: d
+    text: It returns the last document.
+    explanation: It stops with an error.
+  correct_option: b
+  explanation: Use `safe_load_all` or a tool that reads streams.
+- id: ats161-010-04-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Write an anchor and alias.
+  source_readings:
+  - sections/section-010/module-40/course-020-anchors-and-aliases.md
+  prompt: Which line reuses the node named by `&base`?
+  options:
+  - id: a
+    text: '`copy: &base`'
+    explanation: That defines another anchor with the same name.
+  - id: b
+    text: '`copy: $base`'
+    explanation: YAML has no `$` syntax.
+  - id: c
+    text: '`copy: "*base"`'
+    explanation: In quotes, `*base` is text.
+  - id: d
+    text: '`copy: *base`'
+    explanation: Correct. `*` marks an alias.
+  correct_option: d
+  explanation: '`&name` defines an anchor, `*name` reuses it.'
+- id: ats161-010-04-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Apply anchor rules.
+  source_readings:
+  - sections/section-010/module-40/course-020-anchors-and-aliases.md
+  prompt: An alias `*defaults` appears in the second document, and `&defaults` in the first. What do ruamel.yaml
+    and PyYAML do?
+  options:
+  - id: a
+    text: They stop with "found undefined alias".
+    explanation: Correct. Anchors stay inside their document.
+  - id: b
+    text: They resolve it like yq does.
+    explanation: yq accepts it, but other parsers do not.
+  - id: c
+    text: They read the alias as the string `*defaults`.
+    explanation: An unquoted `*` is always an alias.
+  - id: d
+    text: They use null.
+    explanation: An unknown alias is an error.
+  correct_option: a
+  explanation: An alias must refer to an anchor earlier in the same document.
+- id: ats161-010-04-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Expand aliases.
+  source_readings:
+  - sections/section-010/module-40/course-020-anchors-and-aliases.md
+  prompt: Which `yq` expression prints a file with every alias replaced by a copy of its node?
+  options:
+  - id: a
+    text: '`yq ''explode(.)''`'
+    explanation: Correct. explode expands aliases and merge keys.
+  - id: b
+    text: '`yq ''flatten''`'
+    explanation: flatten works on nested lists.
+  - id: c
+    text: '`yq ea ''.''`'
+    explanation: eval-all keeps the aliases.
+  - id: d
+    text: '`yq -o yaml`'
+    explanation: YAML output keeps the anchors and aliases.
+  correct_option: a
+  explanation: '`explode(.)` shows the data with aliases expanded.'
+- id: ats161-010-04-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Override merged keys.
+  source_readings:
+  - sections/section-010/module-40/course-030-merge-keys.md
+  prompt: 'A mapping has `<<: *defaults` (with `restart: always`) and its own `restart: on-failure`. What
+    does it resolve to?'
+  options:
+  - id: a
+    text: '`restart: always`, because the merge comes first.'
+    explanation: Local keys win wherever the `<<` line is.
+  - id: b
+    text: A duplicate-key error.
+    explanation: A merged key is not a duplicate.
+  - id: c
+    text: '`restart: on-failure`'
+    explanation: Correct. Keys written in the mapping override merged keys.
+  - id: d
+    text: A list of both values.
+    explanation: Merges never build lists.
+  correct_option: c
+  explanation: Local keys always win over merged keys.
+- id: ats161-010-04-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain merge depth.
+  source_readings:
+  - sections/section-010/module-40/course-030-merge-keys.md
+  prompt: 'Defaults hold `logging: {driver: json-file, max-size: 10m}`. A service merges them and writes
+    `logging: {driver: syslog}`. What is its logging?'
+  options:
+  - id: a
+    text: '`{driver: syslog, max-size: 10m}`'
+    explanation: A merge combines only the top level; nested mappings are not merged.
+  - id: b
+    text: '`{driver: json-file, max-size: 10m}`'
+    explanation: The local key wins.
+  - id: c
+    text: A parse error.
+    explanation: The file is valid.
+  - id: d
+    text: '`{driver: syslog}`'
+    explanation: Correct. The local `logging` replaces the merged one whole.
+  correct_option: d
+  explanation: Only top-level keys are merged; nested mappings are replaced.

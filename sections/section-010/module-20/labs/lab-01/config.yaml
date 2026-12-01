@@ -1,0 +1,68 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-161-lab-010-02-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # One Ubuntu 24.04 VM. bootstrap/setup.sh installs the pinned YAML tools
+  # (bootstrap/helpers.sh). The image reference below is the only place to
+  # change when the course moves to another base image.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: country-string
+    description: "country reads as the text NO under YAML 1.2 and YAML 1.1, and the other keys are kept"
+    type: file
+    source: vm/validate-country-string.sh
+    points: 1
+  - name: version-string
+    description: "version reads as the text 1.10 under YAML 1.2 and YAML 1.1, and the other keys are kept"
+    type: file
+    source: vm/validate-version-string.sh
+    points: 1
+  - name: code-string
+    description: "access_code reads as the text 0123 under YAML 1.2 and YAML 1.1, and the other keys are kept"
+    type: file
+    source: vm/validate-code-string.sh
+    points: 1
+  - name: window-string
+    description: "window reads as the text 12:30 under YAML 1.2 and YAML 1.1, and the other keys are kept"
+    type: file
+    source: vm/validate-window-string.sh
+    points: 1
+  - name: debug-boolean
+    description: "debug reads as the boolean false under YAML 1.2 and YAML 1.1, and the other keys are kept"
+    type: file
+    source: vm/validate-debug-boolean.sh
+    points: 1

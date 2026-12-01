@@ -1,0 +1,454 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats161-final
+course_id: ATS161
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats161-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Identify the three building blocks of YAML.
+  source_readings:
+  - sections/section-010/module-10/course-010-mappings-and-keys.md
+  prompt: 'In `port: 8080`, what is `8080`?'
+  options:
+  - id: a
+    text: A mapping.
+    explanation: A mapping is the whole set of key and value pairs.
+  - id: b
+    text: A sequence.
+    explanation: A sequence is a list of `- ` items.
+  - id: c
+    text: A scalar.
+    explanation: Correct. A single value at a leaf of the tree is a scalar.
+  - id: d
+    text: A tag.
+    explanation: A tag is the type of a value, not the value.
+  correct_option: c
+  explanation: Mappings, sequences and scalars build every YAML tree.
+- id: ats161-final-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Find duplicate keys.
+  source_readings:
+  - sections/section-010/module-10/course-010-mappings-and-keys.md
+  prompt: Which tool reports a key that appears twice in one mapping?
+  options:
+  - id: a
+    text: '`yq`, with an error.'
+    explanation: '`yq` keeps the last value without a warning.'
+  - id: b
+    text: '`yamllint`, with a key-duplicates error.'
+    explanation: Correct. yamllint names the line of the duplicate.
+  - id: c
+    text: '`jq`, after conversion.'
+    explanation: The duplicate is already gone after conversion.
+  - id: d
+    text: No tool can find it.
+    explanation: yamllint and strict parsers such as ruamel.yaml find it.
+  correct_option: b
+  explanation: Use yamllint or a strict parser to catch duplicate keys.
+- id: ats161-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Use spaces to indent.
+  source_readings:
+  - sections/section-010/module-10/course-020-indentation-and-nesting.md
+  prompt: Which character may indent a YAML block?
+  options:
+  - id: a
+    text: A tab.
+    explanation: Tabs cannot start any YAML token.
+  - id: b
+    text: A tab or a space, as long as each file uses one of them.
+    explanation: Only spaces are allowed.
+  - id: c
+    text: A dash.
+    explanation: A dash starts a list item.
+  - id: d
+    text: A space.
+    explanation: Correct. Only spaces indent YAML.
+  correct_option: d
+  explanation: YAML forbids tabs for indentation.
+- id: ats161-final-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read the structure behind indentation.
+  source_readings:
+  - sections/section-010/module-10/course-020-indentation-and-nesting.md
+  prompt: How can you see which key a nested value belongs to, when the indentation is unclear?
+  options:
+  - id: a
+    text: Print the file as JSON with `yq -o json`.
+    explanation: Correct. The curly brackets show every level.
+  - id: b
+    text: Count the lines of the file.
+    explanation: Line counts say nothing about nesting.
+  - id: c
+    text: Run `cat -A` on the file.
+    explanation: That shows tabs and line ends, not the structure.
+  - id: d
+    text: Sort the keys with `yq sort_keys(..)`.
+    explanation: Sorting changes the order, not the nesting.
+  correct_option: a
+  explanation: JSON output makes the tree explicit.
+- id: ats161-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Write a list of mappings.
+  source_readings:
+  - sections/section-010/module-10/course-030-lists-and-lists-of-mappings.md
+  prompt: Which snippet is a list of two crew members, each with a name and a role?
+  options:
+  - id: a
+    text: '`crew: name: Nova role: pilot`'
+    explanation: This is not valid YAML.
+  - id: b
+    text: '`crew:` then `- name: Nova` / `  role: pilot` / `- name: Kai` / `  role: engineer`'
+    explanation: Correct. Each `- ` starts a mapping, and `role` lines up under `name`.
+  - id: c
+    text: '`crew:` then `- name: Nova` / `- role: pilot`'
+    explanation: That gives four one-key mappings, not two members.
+  - id: d
+    text: '`crew: [Nova, pilot, Kai, engineer]`'
+    explanation: That is a flat list of four strings.
+  correct_option: b
+  explanation: In a list of mappings, the keys of one item line up after its dash.
+- id: ats161-final-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the boolean values of YAML 1.2.
+  source_readings:
+  - sections/section-010/module-20/course-010-strings-numbers-booleans-and-null.md
+  prompt: Which value is a boolean in YAML 1.2?
+  options:
+  - id: a
+    text: '`yes`'
+    explanation: A string in YAML 1.2.
+  - id: b
+    text: '`on`'
+    explanation: A string in YAML 1.2.
+  - id: c
+    text: '`TRUE`'
+    explanation: Correct. true and false in three spellings are the only booleans.
+  - id: d
+    text: '`1`'
+    explanation: An integer.
+  correct_option: c
+  explanation: 'YAML 1.2 booleans: `true`, `True`, `TRUE`, `false`, `False`, `FALSE`.'
+- id: ats161-final-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Show the type of a value.
+  source_readings:
+  - sections/section-010/module-20/course-010-strings-numbers-booleans-and-null.md
+  prompt: Which command prints the tag `yq` gives to `port`?
+  options:
+  - id: a
+    text: '`yq ''.port | tag'' file.yaml`'
+    explanation: Correct. tag prints the type, such as !!int.
+  - id: b
+    text: '`yq ''.port | length'' file.yaml`'
+    explanation: length counts characters or items, not the type.
+  - id: c
+    text: '`yq -o json ''.port'' file.yaml`'
+    explanation: That prints the value.
+  - id: d
+    text: '`yq ''.port | kind'' file.yaml`'
+    explanation: kind tells a scalar from a map or a sequence.
+  correct_option: a
+  explanation: '`tag` shows the YAML type of a node.'
+- id: ats161-final-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Write escapes in strings.
+  source_readings:
+  - sections/section-010/module-20/course-020-quoting-strings.md
+  prompt: Which value holds a tab character between `a` and `b`?
+  options:
+  - id: a
+    text: '`''a\tb''`'
+    explanation: Single quotes keep the backslash and the t as text.
+  - id: b
+    text: '`a\tb`'
+    explanation: A plain value keeps the backslash.
+  - id: c
+    text: '`"a\\tb"`'
+    explanation: Two backslashes give one backslash, then t.
+  - id: d
+    text: '`"a\tb"`'
+    explanation: Correct. Double quotes turn \t into a tab.
+  correct_option: d
+  explanation: Only double-quoted strings understand escapes.
+- id: ats161-final-q09
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Quote values with special characters.
+  source_readings:
+  - sections/section-010/module-20/course-020-quoting-strings.md
+  prompt: 'Why does `title: Note: read me` fail to parse?'
+  options:
+  - id: a
+    text: Keys cannot contain uppercase letters.
+    explanation: Uppercase is allowed.
+  - id: b
+    text: 'The value contains `: `, which starts a new mapping.'
+    explanation: 'Correct. Quote the value: `"Note: read me"`.'
+  - id: c
+    text: '`title` is a reserved word.'
+    explanation: YAML has no reserved keys.
+  - id: d
+    text: The value is too long.
+    explanation: Length does not matter.
+  correct_option: b
+  explanation: A plain value cannot contain a colon followed by a space.
+- id: ats161-final-q10
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain octal numbers in YAML 1.1.
+  source_readings:
+  - sections/section-010/module-20/course-030-yaml-1-1-traps.md
+  prompt: 'What does a YAML 1.1 parser such as PyYAML return for `mode: 0755`?'
+  options:
+  - id: a
+    text: The string `0755`.
+    explanation: Without quotes, it is a number.
+  - id: b
+    text: The integer 755.
+    explanation: That is what a YAML 1.2 parser returns.
+  - id: c
+    text: The integer 493.
+    explanation: Correct. A leading zero means octal in YAML 1.1.
+  - id: d
+    text: An error.
+    explanation: The value is valid.
+  correct_option: c
+  explanation: Quote numbers with leading zeros so every parser reads the same text.
+- id: ats161-final-q11
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Know which tools use YAML 1.1 rules.
+  source_readings:
+  - sections/section-010/module-20/course-030-yaml-1-1-traps.md
+  prompt: 'Which statement about `country: NO` in a Kubernetes ConfigMap is true?'
+  options:
+  - id: a
+    text: Kubernetes reads `NO` as the string NO, like yq.
+    explanation: Kubernetes keeps the YAML 1.1 booleans.
+  - id: b
+    text: Kubernetes reads `NO` as a boolean, so the ConfigMap is rejected.
+    explanation: Correct. ConfigMap data must be strings; quote "NO".
+  - id: c
+    text: Kubernetes converts every value to a string first.
+    explanation: It parses YAML types first.
+  - id: d
+    text: Kubernetes ignores keys with uppercase values.
+    explanation: There is no such rule.
+  correct_option: b
+  explanation: Quote yes, no, on and off in manifests.
+- id: ats161-final-q12
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Avoid number traps.
+  source_readings:
+  - sections/section-010/module-20/course-030-yaml-1-1-traps.md
+  prompt: A file needs the text `12:30` under both YAML versions. Which line works?
+  options:
+  - id: a
+    text: '`window: 12:30`'
+    explanation: YAML 1.1 reads 750.
+  - id: b
+    text: '`window: 12.30`'
+    explanation: That is a float.
+  - id: c
+    text: '`window: "12:30"`'
+    explanation: Correct. Quotes keep the text.
+  - id: d
+    text: '`window: 0o1230`'
+    explanation: That is an octal number.
+  correct_option: c
+  explanation: Quote times and anything with colons between digits.
+- id: ats161-final-q13
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Pick a block style for prose.
+  source_readings:
+  - sections/section-010/module-30/course-010-literal-and-folded-blocks.md
+  prompt: Which style turns several lines of a long description into one line of text?
+  options:
+  - id: a
+    text: '`>`, the folded block.'
+    explanation: Correct. Folding joins the lines with spaces.
+  - id: b
+    text: '`|`, the literal block.'
+    explanation: A literal block keeps every line break.
+  - id: c
+    text: A comment block.
+    explanation: Comments are dropped.
+  - id: d
+    text: A list.
+    explanation: A list holds items, not one text.
+  correct_option: a
+  explanation: Use `>` for prose and `|` for scripts.
+- id: ats161-final-q14
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose chomping for exact values.
+  source_readings:
+  - sections/section-010/module-30/course-020-chomping-and-indentation.md
+  prompt: Which header gives a multi-line script that ends with exactly one line break, whatever follows?
+  options:
+  - id: a
+    text: '`|-`'
+    explanation: Strip removes the last line break.
+  - id: b
+    text: '`|+`'
+    explanation: Keep also holds trailing blank lines.
+  - id: c
+    text: '`>`'
+    explanation: Folding joins the lines of the script.
+  - id: d
+    text: '`|`'
+    explanation: Correct. Clip keeps exactly one final line break.
+  correct_option: d
+  explanation: The default clip chomping ends with one line break.
+- id: ats161-final-q15
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read comments in block scalars.
+  source_readings:
+  - sections/section-010/module-30/course-030-comments.md
+  prompt: A literal block holds a line `# start`. What is it?
+  options:
+  - id: a
+    text: A comment that the parser drops.
+    explanation: Inside a block scalar, every line is text.
+  - id: b
+    text: Part of the string.
+    explanation: Correct. Comments cannot appear inside a block scalar.
+  - id: c
+    text: A parse error.
+    explanation: It is valid.
+  - id: d
+    text: A key named `start`.
+    explanation: It is text.
+  correct_option: b
+  explanation: Put a comment about a block above its key.
+- id: ats161-final-q16
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Know when comments are lost.
+  source_readings:
+  - sections/section-010/module-30/course-030-comments.md
+  prompt: Which action keeps the comments of a YAML file?
+  options:
+  - id: a
+    text: Editing it with `yq -i 'del(.port)'`.
+    explanation: Correct. yq keeps comments as far as it can.
+  - id: b
+    text: Loading it with PyYAML and dumping it back.
+    explanation: The data has no comments.
+  - id: c
+    text: Applying it and reading it back with `kubectl get -o yaml`.
+    explanation: The cluster stores only the data.
+  - id: d
+    text: Converting it to JSON and back.
+    explanation: JSON has no comments.
+  correct_option: a
+  explanation: Only tools that edit the file as text-aware YAML keep comments.
+- id: ats161-final-q17
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Split documents.
+  source_readings:
+  - sections/section-010/module-40/course-010-multiple-documents.md
+  prompt: What does `yq .kind all.yaml` print for a file of three documents?
+  options:
+  - id: a
+    text: Only the first kind.
+    explanation: yq runs the expression on every document.
+  - id: b
+    text: A list of the three kinds.
+    explanation: That needs `yq ea`.
+  - id: c
+    text: An error.
+    explanation: Several documents are fine.
+  - id: d
+    text: The kind of each document, separated by `---`.
+    explanation: Correct. A plain expression runs once per document.
+  correct_option: d
+  explanation: Use `yq ea` to work on all documents at once.
+- id: ats161-final-q18
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Reuse a node.
+  source_readings:
+  - sections/section-010/module-40/course-020-anchors-and-aliases.md
+  prompt: 'A file has `base: &base` with a mapping, and `copy: *base`. `yq` sets `.base.image` to a new
+    value. What happens to `.copy.image`?'
+  options:
+  - id: a
+    text: It keeps the old value.
+    explanation: An alias is the same node, not a copy.
+  - id: b
+    text: It changes too.
+    explanation: Correct. The alias follows the anchored node.
+  - id: c
+    text: It becomes null.
+    explanation: The alias still points to the node.
+  - id: d
+    text: yq refuses the change.
+    explanation: The change is allowed.
+  correct_option: b
+  explanation: Anchors and aliases share one node.
+- id: ats161-final-q19
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Merge several mappings.
+  source_readings:
+  - sections/section-010/module-40/course-030-merge-keys.md
+  prompt: 'With `<<: [*a, *b]`, both `a` and `b` have the key `k`. Which value wins?'
+  options:
+  - id: a
+    text: The value from `a`.
+    explanation: Correct. The first mapping in the list wins.
+  - id: b
+    text: The value from `b`.
+    explanation: The later mapping loses on a shared key.
+  - id: c
+    text: Both, as a list.
+    explanation: Merges never build lists.
+  - id: d
+    text: 'Neither: it is an error.'
+    explanation: A shared key is allowed.
+  correct_option: a
+  explanation: In a merge list, earlier mappings win.
+- id: ats161-final-q20
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Check a refactored file.
+  source_readings:
+  - sections/section-010/module-40/course-030-merge-keys.md
+  prompt: You replaced repeated blocks with anchors. How do you prove the data has not changed?
+  options:
+  - id: a
+    text: Count the lines of both files.
+    explanation: The new file is shorter on purpose.
+  - id: b
+    text: Run `yamllint` on the new file.
+    explanation: That checks style, not the data.
+  - id: c
+    text: Compare the original with the expanded new file, keys sorted, using `diff`.
+    explanation: Correct. `explode` and `sort_keys(..)` make the data comparable.
+  - id: d
+    text: Open both files in an editor side by side.
+    explanation: The text differs even when the data is the same.
+  correct_option: c
+  explanation: Compare the data, not the text.

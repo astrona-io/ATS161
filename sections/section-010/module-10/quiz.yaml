@@ -1,0 +1,194 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats161-010-01
+course_id: ATS161
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Maps And Lists
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats161-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Write a mapping pair.
+  source_readings:
+  - sections/section-010/module-10/course-010-mappings-and-keys.md
+  prompt: Which line is a key and value pair in YAML?
+  options:
+  - id: a
+    text: '`region:north`'
+    explanation: Without a space after the colon, YAML reads this as one piece of text.
+  - id: b
+    text: '`region = north`'
+    explanation: That is TOML or INI style, not YAML.
+  - id: c
+    text: '`region: north`'
+    explanation: Correct. A key, a colon, a space and the value.
+  - id: d
+    text: '`"region" -> north`'
+    explanation: YAML has no arrow syntax.
+  correct_option: c
+  explanation: A YAML pair needs a space after the colon.
+- id: ats161-010-01-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain the risk of duplicate keys.
+  source_readings:
+  - sections/section-010/module-10/course-010-mappings-and-keys.md
+  prompt: 'A file has `name: outpost` on line 1 and `name: bridge` on line 3. What does `yq .name` print?'
+  options:
+  - id: a
+    text: An error about the duplicate key.
+    explanation: '`yq` accepts the file without a warning.'
+  - id: b
+    text: '`bridge`, the last value.'
+    explanation: Correct. The second key wins silently, which is why duplicates are dangerous.
+  - id: c
+    text: '`outpost`, the first value.'
+    explanation: Some tools pick the first one, but `yq` picks the last.
+  - id: d
+    text: Both values as a list.
+    explanation: A mapping never turns duplicate keys into a list.
+  correct_option: b
+  explanation: Keys must be unique. `yq` lets the last one win; `yamllint` reports the duplicate.
+- id: ats161-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know that keys are case-sensitive.
+  source_readings:
+  - sections/section-010/module-10/course-010-mappings-and-keys.md
+  prompt: 'A program reads the key `port`. The file has `Port: 8080`. What does the program get?'
+  options:
+  - id: a
+    text: 'Nothing: `Port` and `port` are different keys.'
+    explanation: Correct. Keys are case-sensitive.
+  - id: b
+    text: 8080, because YAML ignores case.
+    explanation: YAML keys are case-sensitive.
+  - id: c
+    text: An error, because keys must be lowercase.
+    explanation: Uppercase keys are allowed; they are just different keys.
+  - id: d
+    text: The string `Port`.
+    explanation: The program asks for a key, not its name.
+  correct_option: a
+  explanation: YAML compares keys exactly, including case.
+- id: ats161-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Indent nested keys.
+  source_readings:
+  - sections/section-010/module-10/course-020-indentation-and-nesting.md
+  prompt: How does YAML show that `band` belongs to the mapping under `antenna`?
+  options:
+  - id: a
+    text: '`band` is written in curly brackets after `antenna`.'
+    explanation: That is flow style; block style uses indentation.
+  - id: b
+    text: '`band` starts with a dash.'
+    explanation: A dash starts a list item.
+  - id: c
+    text: '`band` comes right after `antenna` with no blank line.'
+    explanation: Blank lines do not decide the structure.
+  - id: d
+    text: '`band` starts further in than `antenna`, on the next line.'
+    explanation: Correct. Indentation with spaces builds the tree.
+  correct_option: d
+  explanation: A child key starts further in than its parent; siblings share one column.
+- id: ats161-010-01-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Spot silent indentation mistakes.
+  source_readings:
+  - sections/section-010/module-10/course-020-indentation-and-nesting.md
+  prompt: 'A file has `antenna:` and on the next line `band: x`, both starting in column 1. What does
+    a parser read?'
+  options:
+  - id: a
+    text: '`antenna` is null and `band` is a second top-level key.'
+    explanation: Correct. The file is valid, but it means something else.
+  - id: b
+    text: '`band` belongs to `antenna`.'
+    explanation: It would need to start further in.
+  - id: c
+    text: A parse error.
+    explanation: This file is valid YAML.
+  - id: d
+    text: '`antenna` is the string `band: x`.'
+    explanation: A key and value on the next line in column 1 is a new pair.
+  correct_option: a
+  explanation: A child that is not indented becomes a sibling, with no error. Check the structure with
+    `yq -o json`.
+- id: ats161-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know that tabs are not allowed.
+  source_readings:
+  - sections/section-010/module-10/course-020-indentation-and-nesting.md
+  prompt: Why does `yq` stop with "found character that cannot start any token" on a file that looks fine?
+  options:
+  - id: a
+    text: The file is too long.
+    explanation: Length does not cause this error.
+  - id: b
+    text: The file uses Windows line endings.
+    explanation: That is not what this message points at here.
+  - id: c
+    text: A line is indented with a tab character.
+    explanation: Correct. YAML forbids tabs for indentation.
+  - id: d
+    text: A key has no value.
+    explanation: A key with no value is null, not an error.
+  correct_option: c
+  explanation: Tabs cannot start any YAML token. Indent with spaces.
+- id: ats161-010-01-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Write a list of mappings.
+  source_readings:
+  - sections/section-010/module-10/course-030-lists-and-lists-of-mappings.md
+  prompt: In a list of mappings, where does the second key of an item start?
+  options:
+  - id: a
+    text: In the column of the dash.
+    explanation: Then the parser expects another `-` and stops.
+  - id: b
+    text: In column 1.
+    explanation: That ends the list.
+  - id: c
+    text: In the same column as the first key after the dash.
+    explanation: Correct. The keys of one item line up.
+  - id: d
+    text: Anywhere, as long as it is on its own line.
+    explanation: The column decides which item a key belongs to.
+  correct_option: c
+  explanation: All keys of one item start in the column of the first key after `- `.
+- id: ats161-010-01-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read list items with yq.
+  source_readings:
+  - sections/section-010/module-10/course-030-lists-and-lists-of-mappings.md
+  prompt: Which `yq` path prints the name of the second crew member?
+  options:
+  - id: a
+    text: '`.crew[2].name`'
+    explanation: '`yq` counts from 0, so 2 is the third item.'
+  - id: b
+    text: '`.crew[1].name`'
+    explanation: Correct. Index 1 is the second item.
+  - id: c
+    text: '`.crew.name[1]`'
+    explanation: '`crew` is a list; pick the item first.'
+  - id: d
+    text: '`.crew[].name`'
+    explanation: That prints the name of every crew member.
+  correct_option: b
+  explanation: List indexes start at 0; `[1]` is the second item.

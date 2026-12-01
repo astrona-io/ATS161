@@ -1,0 +1,230 @@
+# Course manifest for ATS161 - YAML & Config Fundamentals: YAML Syntax (ATP030).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to official specifications and tool manuals.
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS161
+  title: 'YAML & Config Fundamentals: YAML Syntax'
+  maturity: alpha
+  description: 'Beginner reading, labs and knowledge checks for YAML Syntax, the second domain
+    of YAML & Config Fundamentals: mappings and lists, scalar types and the YAML 1.1 traps, multi-line
+    strings and comments, and multiple documents with anchors and merge keys.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: YAML Syntax
+  description: How YAML writes mappings and lists, decides the type of a value, holds multi-line
+    text and comments, and reuses blocks with anchors.
+  status: alpha
+  content:
+  - type: reading
+    title: YAML Syntax
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: Maps And Lists
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: Mappings And Keys
+    path: sections/section-010/module-10/course-010-mappings-and-keys.md
+  - type: reading
+    title: Indentation And Nesting
+    path: sections/section-010/module-10/course-020-indentation-and-nesting.md
+  - type: reading
+    title: Lists And Lists Of Mappings
+    path: sections/section-010/module-10/course-030-lists-and-lists-of-mappings.md
+  - type: reading
+    title: Write A Station File From A Description — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Write A Station File From A Description
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: yaml-maps-and-lists
+    task_kind: build
+    learning_goals:
+    - Write a YAML file with nested mappings and a list of mappings from a description.
+    tags:
+    - yaml
+    - mappings
+    - lists
+    - indentation
+    resources:
+    - &id001
+      name: YAML 1.2.2 specification
+      url: https://yaml.org/spec/1.2.2/
+    - name: 'yq: traverse'
+      url: https://mikefarah.gitbook.io/yq/operators/traverse-read
+  - type: reading
+    title: Write A Station File From A Description — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Maps And Lists'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Scalars And Types
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Strings, Numbers, Booleans And Null
+    path: sections/section-010/module-20/course-010-strings-numbers-booleans-and-null.md
+  - type: reading
+    title: Quoting Strings
+    path: sections/section-010/module-20/course-020-quoting-strings.md
+  - type: reading
+    title: YAML 1.1 Traps
+    path: sections/section-010/module-20/course-030-yaml-1-1-traps.md
+  - type: reading
+    title: Fix Five Type Bugs In A Settings File — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Fix Five Type Bugs In A Settings File
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: yaml-scalar-types
+    task_kind: troubleshooting
+    learning_goals:
+    - Fix scalar type bugs so that YAML 1.2 and YAML 1.1 parsers read every value the same way.
+    tags:
+    - yaml
+    - types
+    - quoting
+    - yaml-1.1
+    resources:
+    - *id001
+    - name: 'yq: tag operator'
+      url: https://mikefarah.gitbook.io/yq/operators/tag
+  - type: reading
+    title: Fix Five Type Bugs In A Settings File — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Scalars And Types'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Multi-line Strings And Comments
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: Literal And Folded Blocks
+    path: sections/section-010/module-30/course-010-literal-and-folded-blocks.md
+  - type: reading
+    title: Chomping And Indentation
+    path: sections/section-010/module-30/course-020-chomping-and-indentation.md
+  - type: reading
+    title: Comments
+    path: sections/section-010/module-30/course-030-comments.md
+  - type: reading
+    title: Embed A Script In A Job File — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Embed A Script In A Job File
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: yaml-block-scalars
+    task_kind: build
+    learning_goals:
+    - Embed a script in a YAML file with a literal block and fold a long description with a stripped
+      folded block.
+    tags:
+    - yaml
+    - block-scalars
+    - chomping
+    - comments
+    resources:
+    - *id001
+    - name: 'yq: load_str'
+      url: https://mikefarah.gitbook.io/yq/operators/load
+  - type: reading
+    title: Embed A Script In A Job File — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Multi-line Strings And Comments'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Multiple Documents And Anchors
+    path: sections/section-010/module-40/course-000.md
+  - type: reading
+    title: Multiple Documents
+    path: sections/section-010/module-40/course-010-multiple-documents.md
+  - type: reading
+    title: Anchors And Aliases
+    path: sections/section-010/module-40/course-020-anchors-and-aliases.md
+  - type: reading
+    title: Merge Keys
+    path: sections/section-010/module-40/course-030-merge-keys.md
+  - type: reading
+    title: Remove Repeated Blocks With Anchors — Task
+    path: sections/section-010/module-40/labs/lab-01/question.md
+  - type: lab
+    title: Remove Repeated Blocks With Anchors
+    path: sections/section-010/module-40/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 20m
+    topic: yaml-anchors-and-merge-keys
+    task_kind: build
+    learning_goals:
+    - Remove repeated blocks with anchors, aliases and merge keys without changing the resolved
+      data.
+    tags:
+    - yaml
+    - anchors
+    - aliases
+    - merge-keys
+    resources:
+    - *id001
+    - name: 'yq: anchor and alias operators'
+      url: https://mikefarah.gitbook.io/yq/operators/anchor-and-alias-operators
+  - type: reading
+    title: Remove Repeated Blocks With Anchors — Solution
+    path: sections/section-010/module-40/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-40/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Multiple Documents And Anchors'
+    path: sections/section-010/module-40/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 20
+    pass_score: 70

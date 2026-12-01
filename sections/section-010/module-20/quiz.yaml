@@ -1,0 +1,193 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats161-010-02
+course_id: ATS161
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Scalars And Types
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats161-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the scalar types.
+  source_readings:
+  - sections/section-010/module-20/course-010-strings-numbers-booleans-and-null.md
+  prompt: 'Which tag does `yq` show for `owner: ~`?'
+  options:
+  - id: a
+    text: '`!!str`'
+    explanation: '`~` is one of the spellings of null.'
+  - id: b
+    text: '`!!null`'
+    explanation: Correct. `~`, `null` and an empty value are all null.
+  - id: c
+    text: '`!!bool`'
+    explanation: Only `true` and `false` are booleans in YAML 1.2.
+  - id: d
+    text: '`!!int`'
+    explanation: '`~` is not a number.'
+  correct_option: b
+  explanation: In YAML 1.2, `null`, `Null`, `NULL`, `~` and an empty value are null.
+- id: ats161-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognise an empty value.
+  source_readings:
+  - sections/section-010/module-20/course-010-strings-numbers-booleans-and-null.md
+  prompt: A file has `owner:` with nothing after the colon. What does a program get?
+  options:
+  - id: a
+    text: An empty string.
+    explanation: An empty string needs `""`.
+  - id: b
+    text: A parse error.
+    explanation: An empty value is valid YAML.
+  - id: c
+    text: The boolean false.
+    explanation: No value is not the same as false.
+  - id: d
+    text: Null.
+    explanation: Correct. Nothing after the colon means no value.
+  correct_option: d
+  explanation: An empty value is null; write `""` for an empty string.
+- id: ats161-010-02-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how numbers lose formatting.
+  source_readings:
+  - sections/section-010/module-20/course-010-strings-numbers-booleans-and-null.md
+  - sections/section-010/module-20/course-030-yaml-1-1-traps.md
+  prompt: 'Why does `version: 1.10` cause a bug in a program that reads the version?'
+  options:
+  - id: a
+    text: The value is the float 1.1, so the trailing zero is lost.
+    explanation: Correct. Quote versions to keep every digit.
+  - id: b
+    text: YAML rejects numbers with two dots.
+    explanation: There is only one dot here.
+  - id: c
+    text: It is read as the string `1.10`.
+    explanation: Without quotes it is a float.
+  - id: d
+    text: It is read as a date.
+    explanation: A date has the form 2026-03-14.
+  correct_option: a
+  explanation: A float keeps no formatting; `"1.10"` stays text.
+- id: ats161-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose a quoting style.
+  source_readings:
+  - sections/section-010/module-20/course-020-quoting-strings.md
+  prompt: Which value holds a real line break between `a` and `b`?
+  options:
+  - id: a
+    text: '`text: ''a\nb''`'
+    explanation: Single quotes keep the backslash and the n as two characters.
+  - id: b
+    text: '`text: "a\nb"`'
+    explanation: Correct. Double quotes turn \n into a newline.
+  - id: c
+    text: '`text: a\nb`'
+    explanation: A plain value keeps the backslash as text.
+  - id: d
+    text: '`text: [a, b]`'
+    explanation: That is a list of two strings.
+  correct_option: b
+  explanation: Escapes such as \n work only inside double quotes.
+- id: ats161-010-02-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Spot values that need quotes.
+  source_readings:
+  - sections/section-010/module-20/course-020-quoting-strings.md
+  prompt: 'What does `yq` read for `note: it is 10:30 # a comment`?'
+  options:
+  - id: a
+    text: A parse error, because of the colon.
+    explanation: '`10:30` has no space after the colon, so it is fine.'
+  - id: b
+    text: '`it is 10:30 # a comment`'
+    explanation: A space followed by `#` starts a comment.
+  - id: c
+    text: '`it is 10:30`'
+    explanation: 'Correct. Everything from ` #` on is a comment.'
+  - id: d
+    text: Null.
+    explanation: The value has text before the comment.
+  correct_option: c
+  explanation: 'Quote values that contain ` #` or `: `.'
+- id: ats161-010-02-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Write a quote inside a quoted string.
+  source_readings:
+  - sections/section-010/module-20/course-020-quoting-strings.md
+  prompt: How do you write the text `It's ready` in a single-quoted YAML string?
+  options:
+  - id: a
+    text: '`''It\''s ready''`'
+    explanation: A backslash does not escape anything inside single quotes.
+  - id: b
+    text: '`''It"s ready''`'
+    explanation: That writes a double quote.
+  - id: c
+    text: '`''Its ready''`'
+    explanation: That drops the quote.
+  - id: d
+    text: '`''It''''s ready''`'
+    explanation: Correct. Two single quotes stand for one.
+  correct_option: d
+  explanation: Inside single quotes, `''` is one quote.
+- id: ats161-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain the Norway problem.
+  source_readings:
+  - sections/section-010/module-20/course-030-yaml-1-1-traps.md
+  prompt: A list of country codes has `- NO`. What does a YAML 1.1 parser such as PyYAML return for it?
+  options:
+  - id: a
+    text: The boolean false.
+    explanation: Correct. `NO` is one of the YAML 1.1 boolean words.
+  - id: b
+    text: The string `NO`.
+    explanation: That is what a YAML 1.2 parser returns.
+  - id: c
+    text: Null.
+    explanation: '`NO` is not a null spelling.'
+  - id: d
+    text: A parse error.
+    explanation: The file is valid in both versions.
+  correct_option: a
+  explanation: Quote `"NO"` so every parser reads text.
+- id: ats161-010-02-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Compare YAML 1.1 and 1.2 numbers.
+  source_readings:
+  - sections/section-010/module-20/course-030-yaml-1-1-traps.md
+  prompt: 'How do YAML 1.1 and YAML 1.2 parsers read `window: 12:30`?'
+  options:
+  - id: a
+    text: Both read the string `12:30`.
+    explanation: YAML 1.1 reads base-60 numbers.
+  - id: b
+    text: YAML 1.1 reads 750; YAML 1.2 reads the string `12:30`.
+    explanation: Correct. 12×60 + 30 = 750.
+  - id: c
+    text: YAML 1.1 reads a time; YAML 1.2 reads 750.
+    explanation: YAML 1.2 dropped base-60 numbers.
+  - id: d
+    text: Both read 750.
+    explanation: YAML 1.2 has no base-60 numbers.
+  correct_option: b
+  explanation: 'Quote times: `window: "12:30"`.'
