@@ -110,7 +110,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 15m
     topic: yaml-scalar-types
-    task_kind: fix
+    task_kind: troubleshooting
     learning_goals:
     - Fix scalar type bugs so that YAML 1.2 and YAML 1.1 parsers read every value the same way.
     tags:
